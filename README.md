@@ -1,4 +1,4 @@
-# Fundraising Report plugin for engine9
+# Political Reports plugin for engine9
 
 A third-party engine9 plugin, built the way any outside developer would build one: it lives in its own repository, talks to engine9 only through the public MCP server, and does everything with the permissions of whoever is signed in. Nothing here is part of engine9 itself.
 
