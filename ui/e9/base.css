@@ -1,0 +1,22 @@
+/* Vendored from engine9-ai/components src/styles/base.css @ ba6c83f. Do not edit: run npm run sync-theme. */
+/* Root typography for any subtree that renders Engine9 components. */
+.e9-root,
+.e9 {
+  color: var(--e9-color-ink);
+  font-family: var(--e9-font-sans);
+  font-size: var(--e9-font-size-md);
+  line-height: var(--e9-line-height-normal);
+  -webkit-font-smoothing: var(--e9-font-smoothing);
+}
+
+/* Override browser mono defaults on code/pre until we opt back into --e9-font-mono. */
+.e9-root code,
+.e9-root kbd,
+.e9-root samp,
+.e9-root pre,
+.e9 code,
+.e9 kbd,
+.e9 samp,
+.e9 pre {
+  font-family: inherit;
+}

@@ -140,14 +140,16 @@
     const max = Math.max(...rows.map((r) => num(r[yKey]) || 0), 1);
     const cols = rows.map((r) => el('div', { class: 'ef-bar-col', title: `${xFormat(r[xKey])}: ${format(num(r[yKey]))}` },
       el('div', { class: 'ef-bar-top', text: format(num(r[yKey])) }),
-      el('div', { class: 'ef-bar', style: `height:${Math.max(1, ((num(r[yKey]) || 0) / max) * 170)}px;background:var(--ef-accent)` })));
+      el('div', { class: 'ef-bar', style: `height:${Math.max(1, ((num(r[yKey]) || 0) / max) * 170)}px;background:var(--e9-series-1)` })));
     return el('div', { class: 'ef-chart' },
       el('div', { class: 'ef-bars', role: 'img', 'aria-label': 'Bar chart' }, cols),
       axisRow(rows, xKey, xFormat, sub));
   }
 
   // ---- More chart types (DOM/SVG built with textContent only) ----------------------
-  const PALETTE = ['var(--ef-accent)', '#5b7c99', '#c9a227', '#8a6bbf', '#7a8581'];
+  // Chart series from the engine9 theme (ui/e9/themes): four series, then a muted
+  // grey for comparison bars (last year, cost). Light and dark follow data-theme.
+  const PALETTE = ['var(--e9-series-1)', 'var(--e9-series-2)', 'var(--e9-series-3)', 'var(--e9-series-4)', 'var(--e9-color-ink-muted)'];
   const legend = (items) => el('div', { class: 'ef-legend' }, items.map((i) => el('span', {},
     el('i', { class: i.line ? 'ef-key ef-key-ly' : 'ef-key', style: i.line ? null : `background:${i.color}` }), i.label)));
   const axisRow = (rows, xKey, xFormat, sub) => el('div', { class: 'ef-axis' }, rows.map((r) =>
@@ -171,7 +173,7 @@
     const cols = rows.map((r, i) => el('div', { class: 'ef-bar-col ef-hovercol' + (i < rows.length * 0.15 ? ' ef-tip-left' : i > rows.length * 0.85 ? ' ef-tip-right' : ''), tabindex: '0' },
       el('div', { class: 'ef-group' }, series.map((x) => {
         const v = num(r[x.key]);
-        return el('div', { class: 'ef-bar', style: `height:${isNaN(v) ? 0 : Math.max(v > 0 ? 2 : 0, (v / top) * height)}px;background:${over && over(r, x) ? 'var(--color-bad)' : x.color}` });
+        return el('div', { class: 'ef-bar', style: `height:${isNaN(v) ? 0 : Math.max(v > 0 ? 2 : 0, (v / top) * height)}px;background:${over && over(r, x) ? 'var(--e9-color-negative)' : x.color}` });
       })),
       el('div', { class: 'ef-hover', role: 'tooltip', text: tip(r, i) })));
     return el('div', { class: 'ef-chart' },
@@ -254,20 +256,20 @@
     const svg = n('svg', { viewBox: `0 0 ${W} ${H}`, class: 'ef-line', role: 'img', 'aria-label': 'Line chart' });
     for (let g = 0; g <= 4; g++) {
       const v = (max / 4) * g;
-      svg.append(n('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--cds-chart-grid)' }));
-      const t = n('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--cds-text-secondary)' }); t.textContent = format(v); svg.append(t);
+      svg.append(n('line', { x1: L, x2: W - R, y1: Y(v), y2: Y(v), stroke: 'var(--e9-color-border)' }));
+      const t = n('text', { x: L - 6, y: Y(v) + 4, 'text-anchor': 'end' }); t.textContent = format(v); svg.append(t);
     }
-    xLabels.forEach((lb, i) => { const t = n('text', { x: X(i), y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--cds-text-secondary)' }); t.textContent = lb; svg.append(t); });
+    xLabels.forEach((lb, i) => { const t = n('text', { x: X(i), y: H - 8, 'text-anchor': 'middle' }); t.textContent = lb; svg.append(t); });
     if (band) {
       const idx = band.high.map((v, i) => (v != null && band.low[i] != null ? i : -1)).filter((i) => i >= 0);
-      if (idx.length) svg.append(n('polygon', { fill: 'var(--ef-accent)', opacity: 0.18, points: [...idx.map((i) => `${X(i)},${Y(band.high[i])}`), ...idx.slice().reverse().map((i) => `${X(i)},${Y(band.low[i])}`)].join(' ') }));
+      if (idx.length) svg.append(n('polygon', { fill: 'var(--e9-series-1)', opacity: 0.18, points: [...idx.map((i) => `${X(i)},${Y(band.high[i])}`), ...idx.slice().reverse().map((i) => `${X(i)},${Y(band.low[i])}`)].join(' ') }));
     }
     for (const l of lines) {
       const pts = l.points.map((v, i) => (v == null || isNaN(v) ? null : `${X(i)},${Y(v)}`)).filter(Boolean);
       for (const pt of pts) { const [cx, cy] = pt.split(','); svg.append(n('circle', { cx, cy, r: 3, fill: l.color })); }
       if (pts.length) svg.append(n('polyline', { points: pts.join(' '), fill: 'none', stroke: l.color, 'stroke-width': 2.5, ...(l.dashed ? { 'stroke-dasharray': l.dashed } : {}) }));
     }
-    return el('div', { class: 'ef-chart' }, svg, legend([...lines.map((l) => ({ label: l.label, color: l.color })), ...(band ? [{ label: band.label || 'Projected range', color: 'rgba(0,0,0,.18)' }] : [])]));
+    return el('div', { class: 'ef-chart' }, svg, legend([...lines.map((l) => ({ label: l.label, color: l.color })), ...(band ? [{ label: band.label || 'Projected range', color: 'color-mix(in srgb, var(--e9-series-1) 18%, transparent)' }] : [])]));
   }
 
   function table(columns, rows, empty = 'Nothing in this range yet.', cls = 'ef-table-num') {
@@ -368,9 +370,9 @@
     const pct1 = (v) => (isNaN(v) ? '—' : `${(v * 100).toFixed(1)}%`);
     const earlier = (v, f) => (isNaN(v) ? '' : ` · a year earlier ${f(v)}`);
     const series = [
-      { label: 'Returning', color: PALETTE[0], text: '#fff' },
-      { label: 'Came back', color: PALETTE[3], text: '#fff' },
-      { label: 'New', color: PALETTE[2], text: '#212529' }];
+      { label: 'Returning', color: 'var(--e9-series-1)', text: 'var(--e9-color-accent-ink)' },
+      { label: 'Came back', color: 'var(--e9-series-4)', text: 'var(--e9-color-accent-ink)' },
+      { label: 'New', color: 'var(--e9-series-6)', text: 'var(--e9-color-accent-ink)' }];
     const strip = (label, vals, total) => el('div', { class: 'ef-ret-row' },
       el('div', { class: 'ef-note', text: `${label} · ${fmt.int(total)} donors` }),
       el('div', { class: 'ef-ret-strip', role: 'img', 'aria-label': `${label}: ${series.map((x, i) => `${x.label} ${fmt.int(vals[i])}`).join(', ')}` },
@@ -832,8 +834,8 @@
           { key: 'Texts', label: 'Texts', members: ['Text (SMS)'], color: PALETTE[1] },
           { key: 'Paid ads', label: 'Paid ads', members: ['Meta ads', 'Google ads', 'Paid ads (coded)'], color: PALETTE[2] },
           { key: 'Rented lists', label: 'Rented lists', members: ['Rented lists'], color: PALETTE[3] },
-          { key: 'Website and other', label: 'Website and other', members: ['Website', 'Social media', 'Direct mail', 'ActBlue thank-you page', 'Other source code'], color: '#4f9d8a' },
-          { key: 'No readable channel', label: 'No readable channel', members: ['No source code'], color: '#b9c1be' },
+          { key: 'Website and other', label: 'Website and other', members: ['Website', 'Social media', 'Direct mail', 'ActBlue thank-you page', 'Other source code'], color: 'var(--e9-series-6)' },
+          { key: 'No readable channel', label: 'No readable channel', members: ['No source code'], color: 'var(--e9-color-border-strong)' },
         ];
         const originOf = (ch) => (ORIGINS.find((o) => o.members.includes(ch)) || ORIGINS[4]).key;
         const sum = (rows, f) => rows.reduce((t, r) => t + (num(r[f]) || 0), 0);

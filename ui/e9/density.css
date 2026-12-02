@@ -1,0 +1,38 @@
+/* Vendored from engine9-ai/components src/styles/density.css @ ba6c83f. Do not edit: run npm run sync-theme. */
+/*
+ * Density axis. Set `data-density="compact"` on any ancestor (a whole host or
+ * a single panel) to tighten the type scale and table cell padding. The
+ * default density is declared in tokens.css.
+ */
+[data-density="compact"] {
+  --e9-font-size-xs: 11px;
+  --e9-font-size-sm: 12px;
+  --e9-font-size-md: 13px;
+  --e9-font-size-lg: 14px;
+  --e9-font-size-xl: 17px;
+  --e9-font-size-2xl: 22px;
+
+  --e9-table-cell-padding-y: 4px;
+  --e9-table-cell-padding-x: 8px;
+  --e9-table-header-padding-x: var(--e9-space-2);
+  --e9-table-group-padding-y: var(--e9-space-1);
+  --e9-table-group-padding-x: var(--e9-space-2);
+  --e9-table-row-height: 28px;
+  --e9-table-head-height: 28px;
+}
+
+/*
+ * Inspector chrome inside a compact host keeps the default type scale; only
+ * the dense listing tables tighten.
+ */
+[data-density="compact"] .e9-flowrun,
+[data-density="compact"] .e9-flow-detail__header,
+[data-density="compact"] .e9-flow-detail__settings,
+[data-density="compact"] .e9-flow-detail__tasks {
+  --e9-font-size-xs: 12px;
+  --e9-font-size-sm: 13px;
+  --e9-font-size-md: 14px;
+  --e9-font-size-lg: 16px;
+  --e9-font-size-xl: 22px;
+  --e9-font-size-2xl: 28px;
+}

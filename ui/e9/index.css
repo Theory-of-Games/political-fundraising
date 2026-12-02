@@ -1,0 +1,6 @@
+/* Vendored from engine9-ai/components src/styles/index.css @ ba6c83f. Do not edit: run npm run sync-theme. */
+@import "./tokens.css";
+@import "./themes/light.css";
+@import "./themes/dark.css";
+@import "./density.css";
+@import "./base.css";
