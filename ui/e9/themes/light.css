@@ -1,0 +1,154 @@
+/* Vendored from engine9-ai/components src/styles/themes/light.css @ ba6c83f. Do not edit: run npm run sync-theme. */
+/*
+ * Light theme: the full color contract. Palette hexes appear ONLY in files
+ * under styles/themes/. To make a new theme, copy this file and change the
+ * selector. Everything derived from color (shadows, focus ring, selection) is
+ * declared here so a theme scoped to a subtree resolves against its own colors.
+ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --e9-font-smoothing: auto;
+
+  /*
+   * Bright, high-contrast skin for non-technical readers: white work areas on
+   * a cool near-white page, soft borders, saturated intents, and quiet fills
+   * for routine states so exceptions (failed, running) are what stand out.
+   */
+
+  /* Surfaces */
+  --e9-color-bg: #f2f6fa;
+  --e9-color-surface: #f6f9fc;
+  --e9-color-surface-raised: #ffffff;
+  --e9-color-surface-sunken: #eef3f8;
+  --e9-color-surface-input: #ffffff;
+  /* Host chrome (app shell panels). */
+  --e9-color-panel: #ffffff;
+  --e9-color-panel-soft: #f2f6fa;
+  --e9-color-border: #dbe3ec;
+  --e9-color-border-strong: #a7b6c6;
+  --e9-color-overlay: rgba(255, 255, 255, 0.8);
+  --e9-color-scrim: rgba(12, 24, 40, 0.4);
+
+  /* Text */
+  --e9-color-ink: #0d1b2a;
+  --e9-color-ink-soft: #2e4257;
+  --e9-color-ink-muted: #5a6d80;
+  /* Small section labels ("Options", "Flows"): a colored signpost. */
+  --e9-color-label: #0b7490;
+
+  /* Brand splash: the run-detail backdrop and other large decorative fields. */
+  --e9-color-brand: #1fb3dc;
+  --e9-color-backdrop: linear-gradient(135deg, #e3f6fc 0%, #e9f8f1 100%);
+
+  /* Intents. -soft is a tint fill, -hover the pressed fill, -ink text on a fill. */
+  --e9-color-accent: #1769e0;
+  --e9-color-accent-hover: #1257bd;
+  --e9-color-accent-soft: #e2eeff;
+  --e9-color-accent-ink: #ffffff;
+  --e9-color-accent-border: rgba(23, 105, 224, 0.38);
+
+  --e9-color-secondary: #0a8fb0;
+  --e9-color-secondary-soft: #dcf3fa;
+  --e9-color-secondary-ink: #ffffff;
+
+  --e9-color-tertiary: #7c3aed;
+  --e9-color-tertiary-soft: #f1e9ff;
+  --e9-color-tertiary-ink: #ffffff;
+
+  --e9-color-positive: #16834f;
+  --e9-color-positive-hover: #116a40;
+  --e9-color-positive-soft: #dcf5e7;
+  --e9-color-positive-ink: #ffffff;
+
+  --e9-color-negative: #d22f2f;
+  --e9-color-negative-hover: #b01f1f;
+  --e9-color-negative-soft: #fde6e6;
+  --e9-color-negative-ink: #ffffff;
+
+  --e9-color-warning: #c25e08;
+  --e9-color-warning-hover: #a54e05;
+  --e9-color-warning-soft: #ffeccc;
+  --e9-color-warning-ink: #ffffff;
+
+  --e9-color-selected: var(--e9-color-accent-soft);
+  --e9-color-selected-rail: var(--e9-color-accent);
+
+  /* Conversation sides, matching Folio: from the client, to the client, internal note. */
+  --e9-color-message-in: #8a4fd0;
+  --e9-color-message-in-soft: #f5effc;
+  --e9-color-message-out: #0a64d6;
+  --e9-color-message-out-soft: #eef4fd;
+  --e9-color-message-note: #f0dc8c;
+  --e9-color-message-note-soft: #fff8dc;
+  --e9-color-message-ink: #ffffff;
+
+  /*
+   * Task status row fills (task table). Completed is the routine case, so it
+   * stays white and the status pill carries it; only exceptions tint the row.
+   */
+  /*
+   * Run-state colors, shared by every task surface (header edge, status pill,
+   * step tabs, step dots, step cards): completed is grey, pending is blue, running is green.
+   */
+  --e9-state-complete: var(--e9-color-ink-muted);
+  --e9-state-complete-soft: var(--e9-color-border);
+  --e9-state-complete-ink: var(--e9-color-accent-ink);
+  --e9-state-pending: var(--e9-color-accent);
+  --e9-state-pending-soft: var(--e9-color-accent-soft);
+  --e9-state-pending-ink: var(--e9-color-accent-ink);
+  --e9-state-running: var(--e9-color-positive);
+  --e9-state-running-soft: var(--e9-color-positive-soft);
+  --e9-state-running-ink: var(--e9-color-positive-ink);
+
+  --e9-status-complete-bg: #f1f3f6;
+  --e9-status-pending-bg: #f1f6ff;
+  --e9-status-error-bg: #fdeaea;
+  --e9-status-running-bg: #e6f6ec;
+  --e9-status-paused-bg: #fff4da;
+
+  /*
+   * Step card fills (a flow run's step list): gentle tints for every state,
+   * so a run reads at a glance — grey done, blue pending, green running, amber held, red failed.
+   */
+  --e9-step-complete-bg: #eef0f3;
+  --e9-step-pending-bg: #e4eefc;
+  --e9-step-running-bg: #dcf2e3;
+  --e9-step-paused-bg: #fff4da;
+  --e9-step-error-bg: #fde6e6;
+
+  /* Elevation and focus */
+  --e9-shadow-sm: 0 1px 3px rgba(16, 38, 64, 0.08);
+  --e9-shadow-md: 0 10px 30px rgba(16, 38, 64, 0.12);
+  --e9-shadow-lg: 0 24px 80px rgba(16, 38, 64, 0.14);
+  --e9-focus-ring: 0 0 0 3px var(--e9-color-accent-soft);
+
+  /* Data series (charts, schema rails). */
+  --e9-series-1: #1769e0;
+  --e9-series-2: #0a8fb0;
+  --e9-series-3: #c2610e;
+  --e9-series-4: #7c3aed;
+  --e9-series-5: #db2777;
+  --e9-series-6: #097a53;
+
+  /* Syntax highlighting (Json). */
+  --e9-syntax-number: #2563eb;
+  --e9-syntax-keyword: var(--e9-color-tertiary);
+
+  /*
+   * Popovers: menus and pickers that stay light even in dark themes. A theme
+   * may re-skin them freely; only these tokens carry that choice.
+   */
+  --e9-popover-bg: #ffffff;
+  --e9-popover-border: #dbe3ec;
+  --e9-popover-ink: #0d1b2a;
+  --e9-popover-ink-soft: #2e4257;
+  --e9-popover-ink-muted: #5a6d80;
+  --e9-popover-hover: #eef4fa;
+  --e9-popover-selected: #dcf3fa;
+  --e9-popover-divider: #e3e9f0;
+  --e9-popover-section-bg: #f2f6fa;
+  --e9-popover-accent: #0a8fb0;
+  --e9-popover-accent-ink: #ffffff;
+  --e9-popover-shadow: 0 12px 36px rgba(16, 38, 64, 0.14);
+}

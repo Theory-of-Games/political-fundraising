@@ -1,0 +1,126 @@
+/* Vendored from engine9-ai/components src/styles/themes/dark.css @ ba6c83f. Do not edit: run npm run sync-theme. */
+/*
+ * Dark theme. Declared after light.css so it wins at equal specificity on
+ * <html data-theme="dark">, and still lets a nested [data-theme="light"]
+ * subtree re-assert light. Keep the token list in sync with light.css (the
+ * themeTokens test enforces it).
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --e9-font-smoothing: antialiased;
+
+  --e9-color-bg: #070d16;
+  --e9-color-surface: #0c1520;
+  --e9-color-surface-raised: #121c2a;
+  --e9-color-surface-sunken: #091018;
+  --e9-color-surface-input: #0a121c;
+  --e9-color-panel: #0c1520;
+  --e9-color-panel-soft: #121c2a;
+  --e9-color-border: #2f4258;
+  --e9-color-border-strong: #4a627c;
+  --e9-color-overlay: rgba(7, 13, 22, 0.78);
+  --e9-color-scrim: rgba(4, 8, 14, 0.72);
+
+  --e9-color-ink: #f4f8fd;
+  --e9-color-ink-soft: #c8d6e4;
+  --e9-color-ink-muted: #9aafc2;
+  --e9-color-label: #5fd0ea;
+
+  --e9-color-brand: #3ad0e6;
+  --e9-color-backdrop: #070d16;
+
+  --e9-color-accent: #4dbbff;
+  --e9-color-accent-hover: #7accff;
+  --e9-color-accent-soft: rgba(77, 187, 255, 0.22);
+  --e9-color-accent-ink: #041018;
+  --e9-color-accent-border: rgba(77, 187, 255, 0.4);
+
+  --e9-color-secondary: #3ad0e6;
+  --e9-color-secondary-soft: rgba(58, 208, 230, 0.22);
+  --e9-color-secondary-ink: #041018;
+
+  --e9-color-tertiary: #b794f6;
+  --e9-color-tertiary-soft: rgba(183, 148, 246, 0.22);
+  --e9-color-tertiary-ink: #120824;
+
+  --e9-color-positive: #3ee0a7;
+  --e9-color-positive-hover: #6aeabd;
+  --e9-color-positive-soft: rgba(62, 224, 167, 0.2);
+  --e9-color-positive-ink: #04170f;
+
+  --e9-color-negative: #ff9a9a;
+  --e9-color-negative-hover: #ffb4b4;
+  --e9-color-negative-soft: rgba(255, 176, 148, 0.22);
+  --e9-color-negative-ink: #2a0a0a;
+
+  --e9-color-warning: #f6c06a;
+  --e9-color-warning-hover: #f9d08c;
+  --e9-color-warning-soft: rgba(246, 192, 106, 0.2);
+  --e9-color-warning-ink: #231502;
+
+  --e9-color-selected: var(--e9-color-accent-soft);
+  --e9-color-selected-rail: var(--e9-color-accent);
+
+  --e9-color-message-in: #a77ce6;
+  --e9-color-message-in-soft: #2c2338;
+  --e9-color-message-out: #3b8cf0;
+  --e9-color-message-out-soft: #1c2a3d;
+  --e9-color-message-note: #5c5126;
+  --e9-color-message-note-soft: #3a3420;
+  --e9-color-message-ink: #ffffff;
+
+  /*
+   * Run-state colors, shared by every task surface (header edge, status pill,
+   * step tabs, step dots, step cards): completed is grey, pending is blue, running is green.
+   */
+  --e9-state-complete: var(--e9-color-ink-muted);
+  --e9-state-complete-soft: var(--e9-color-border);
+  --e9-state-complete-ink: var(--e9-color-accent-ink);
+  --e9-state-pending: var(--e9-color-accent);
+  --e9-state-pending-soft: var(--e9-color-accent-soft);
+  --e9-state-pending-ink: var(--e9-color-accent-ink);
+  --e9-state-running: var(--e9-color-positive);
+  --e9-state-running-soft: var(--e9-color-positive-soft);
+  --e9-state-running-ink: var(--e9-color-positive-ink);
+
+  --e9-status-complete-bg: #121c2a;
+  --e9-status-pending-bg: #1a3348;
+  --e9-status-error-bg: #4a281c;
+  --e9-status-running-bg: #102c22;
+  --e9-status-paused-bg: #3a2410;
+
+  --e9-step-complete-bg: #1d2127;
+  --e9-step-pending-bg: #172338;
+  --e9-step-running-bg: #123020;
+  --e9-step-paused-bg: #33260f;
+  --e9-step-error-bg: #3a1c1c;
+
+  --e9-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.32);
+  --e9-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+  --e9-shadow-lg: 0 24px 80px rgba(0, 0, 0, 0.48);
+  --e9-focus-ring: 0 0 0 3px var(--e9-color-accent-soft);
+
+  --e9-series-1: #4dbbff;
+  --e9-series-2: #3ad0e6;
+  --e9-series-3: #f6a15a;
+  --e9-series-4: #b794f6;
+  --e9-series-5: #f472b6;
+  --e9-series-6: #3ee0a7;
+
+  --e9-syntax-number: #7cb4ff;
+  --e9-syntax-keyword: var(--e9-color-tertiary);
+
+  /* Popovers deliberately stay light in the dark theme. */
+  --e9-popover-bg: #ffffff;
+  --e9-popover-border: rgba(155, 167, 191, 0.45);
+  --e9-popover-ink: #050d16;
+  --e9-popover-ink-soft: #173044;
+  --e9-popover-ink-muted: #345069;
+  --e9-popover-hover: #e7eef4;
+  --e9-popover-selected: #ccecf2;
+  --e9-popover-divider: #cdd8e3;
+  --e9-popover-section-bg: #e7eef4;
+  --e9-popover-accent: #0a8ca3;
+  --e9-popover-accent-ink: #ffffff;
+  --e9-popover-shadow: 0 12px 36px rgba(0, 0, 0, 0.16);
+}

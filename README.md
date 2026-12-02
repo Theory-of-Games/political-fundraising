@@ -52,6 +52,14 @@ Running reports by definition needs nothing installed. Installing the package on
 
 The tables are the same either way, so an account set up from the page keeps its notes if the package is installed later.
 
+## Theme
+
+The page wears the engine9 component library's theme ([engine9-ai/components](https://github.com/engine9-ai/components), `src/styles/`), so it reads like every other engine9 surface:
+
+- `ui/e9/` is a copy of the library's theme files: `tokens.css` (type, space, radii, layers, motion), `themes/light.css` and `themes/dark.css` (every color), `density.css` and `base.css`. Don't edit it. To pick up a newer library, check out `engine9-ai/components` next to this repo and run `npm run sync-theme` (or `node scripts/sync-e9-theme.mjs --from <path>`). `npm run check-theme` only reports whether the copy is current.
+- `ui/theme.js` sets `data-theme="light"` or `"dark"` on `<html>` from the reader's system setting. Add `?theme=dark` or `?theme=light` to the address to force one.
+- `ui/report.css` is structure only. Every color, font, size, weight, radius and shadow is an `--e9-*` token; chart series in `ui/app.js` are `--e9-series-*`. The library's rules apply here: no color literals outside `ui/e9/themes/`, no `px` font sizes or numeric font weights, no all-caps text, and no custom properties except the library's. `test/theme.test.js` enforces them, and `npm test` runs it.
+
 ## Tests
 
 ```bash
